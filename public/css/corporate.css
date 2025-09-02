@@ -1,0 +1,118 @@
+/* Corporate tokens (Teal palette based on provided logo) */
+:root {
+  --brand-primary: #0c6f7b;
+  --brand-primary-600: #0a5e69;
+  --brand-primary-700: #084e58;
+  --brand-accent: #0e7f8f;
+  --brand-bg: #f3fafb;
+  --brand-bg-2: #e8f4f6;
+  --brand-text-dark: #0f2a2e;
+}
+
+[data-bs-theme="light"], :root:not([data-bs-theme]) {
+  --bs-primary: var(--brand-primary);
+  --bs-primary-rgb: 12, 111, 123;
+  --bs-body-bg: var(--brand-bg);
+  --bs-body-color: #1f2d2f;
+  --bs-border-color: #e3eef0;
+  --bs-card-bg: #ffffff;
+}
+
+[data-bs-theme="dark"] {
+  --bs-primary: var(--brand-primary);
+  --bs-primary-rgb: 12, 111, 123;
+  --bs-body-bg: #0b1517;
+  --bs-body-color: #e6eef0;
+  --bs-border-color: #1f2a2d;
+  --bs-card-bg: #11191b;
+}
+
+/* Login page helpers */
+.login-card { border-radius: 16px; border: 1px solid var(--bs-border-color); }
+.login-header {
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-600) 100%);
+  color: #fff;
+}
+.btn-primary {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+.btn-primary:hover {
+  background: var(--brand-primary-600);
+  border-color: var(--brand-primary-600);
+}
+.form-control:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 0.2rem rgba(12,111,123,0.2);
+}
+
+/* Typography — apply a clean, consistent font across the app */
+html { font-size: 16px; }
+body, button, input, select, textarea {
+  font-family: "Segoe UI", SegoeUI, -apple-system, BlinkMacSystemFont, "Inter", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--brand-text-dark);
+  margin-bottom: .5rem;
+}
+.lead { font-weight: 500; opacity: .9; }
+.text-muted { color: #6b7a7d !important; }
+.small, small { color: #748487; }
+
+/* Subtle, classy cards */
+.card, .stat-card, .action-card, .filter-card { 
+  border-radius: 14px; 
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+.card-header { background: transparent; border-bottom: 1px solid var(--bs-border-color); }
+
+/* Shared page sections */
+.page-header,
+.welcome-card {
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-600) 100%);
+  color: #fff;
+}
+.stat-card, .action-card, .filter-card, .card {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+table.dataTable thead th { border-bottom: 2px solid var(--brand-primary); }
+
+/* Remove legacy purple top header globally */
+.page-header {
+  display: none !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: none !important;
+}
+
+/* Layout System - Sidebar + Main Content */
+.main-content {
+  margin-left: 250px;
+  min-height: 100vh;
+  background: var(--brand-bg);
+  transition: margin-left 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+  }
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.show {
+    transform: translateX(0);
+  }
+}

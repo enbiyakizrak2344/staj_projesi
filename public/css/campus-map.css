@@ -1,0 +1,81 @@
+/* Campus Map Styles - popup hizası ve görsel düzen */
+#map {
+  width: 100%;
+  height: calc(100vh - 56px);
+  min-height: 520px;
+}
+
+/* Sidebar varsa harita sağa kaymasın */
+.main-with-sidebar { margin-left: 0; }
+@media (max-width: 992px) {
+  .main-with-sidebar { margin-left: 0; }
+}
+
+/* Topbar stili */
+.campus-topbar {
+  position: fixed; left: 0; right: 0; top: 0; height: 56px;
+  background: #1e3c72; color: #fff; display: flex; align-items: center; z-index: 1100;
+  padding: 0 16px; box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+.campus-topbar .title { font-weight: 600; letter-spacing: .2px; }
+.campus-topbar .actions { margin-left: auto; }
+.lang-chip { background:#0d47a1; padding:6px 10px; border-radius:16px; font-size:12px; }
+
+/* Sol panel stili */
+.campus-leftpanel {
+  position: fixed; left: 0; top: 56px; bottom: 0; width: 250px; z-index: 1050;
+  background: linear-gradient(160deg, rgba(38,50,56,0.96) 0%, rgba(55,71,79,0.96) 70%), radial-gradient(180px 160px at 20% 0%, rgba(255,255,255,0.10), transparent 60%);
+  color: #fff; padding: 12px; overflow: auto; box-shadow: 8px 0 20px rgba(0,0,0,0.15);
+}
+.campus-leftpanel::-webkit-scrollbar { width: 8px; }
+.campus-leftpanel::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 12px; }
+.campus-leftpanel::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.35); }
+.left-home-btn {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+  background: linear-gradient(90deg, #f39c12, #ffad2e); color: #222d32; text-decoration: none; font-weight: 700;
+  padding: 10px 12px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,.25);
+  position: sticky; top: 8px; z-index: 1;
+}
+.left-home-btn:hover { background: linear-gradient(90deg, #ffad2e, #ffc161); color: #1b1b1b; }
+.left-home-btn i { width: 18px; text-align: center; }
+.campus-leftpanel .search-box { display:flex; gap:6px; margin-top: 8px; }
+.campus-leftpanel input { flex:1; padding:9px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.08); color:#fff; }
+.campus-leftpanel input::placeholder { color: rgba(255,255,255,0.7); }
+.campus-leftpanel input:focus { outline: none; border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.12); }
+.campus-leftpanel button { background:#546e7a; color:#fff; border:1px solid rgba(255,255,255,0.15); padding: 9px 12px; border-radius:10px; }
+.result-list { margin:12px 0 0; padding:0; list-style:none; }
+.result-list li { padding:10px 10px; border-radius:8px; cursor:pointer; display:flex; align-items:center; gap:8px; color:#e3f2fd; transition: transform .15s ease, background .15s ease; }
+.result-list li:hover { background: rgba(255,255,255,.10); transform: translateX(4px); }
+.result-list li::before { content: "\f3c5"; font-family: "Font Awesome 6 Free"; font-weight: 900; color:#90caf9; width: 16px; text-align: center; }
+
+/* FAB grubu stili */
+.campus-fab-group { position: fixed; right: 16px; top: 110px; display:flex; flex-direction:column; gap:10px; z-index:1100; }
+.fab { width:44px; height:44px; border-radius:50%; background:#1976d2; color:#fff; border:none; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,.25); }
+.fab.active { background:#2e7d32; }
+/* Calibration panel buttons */
+#calPanel .cal-btn, #calPanel .cal-save { background:#546e7a; color:#fff; border:1px solid rgba(255,255,255,0.25); padding:6px 10px; border-radius:6px; cursor:pointer; }
+#calPanel .cal-btn:hover, #calPanel .cal-save:hover { background:#607d8b; }
+
+/* Debug: marker latlng çarpraz çizgi (isteğe bağlı) */
+.map-crosshair::before, .map-crosshair::after {
+  content: "";
+  position: absolute;
+  background: rgba(0,0,0,0.25);
+  pointer-events: none;
+}
+.map-crosshair::before { width: 1px; height: 100%; left: 50%; top: 0; }
+.map-crosshair::after { height: 1px; width: 100%; top: 50%; left: 0; }
+
+/* Popup içerikleri */
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+}
+.leaflet-popup-tip {
+  width: 14px; height: 14px;
+}
+/* Kalibrasyon: popup sürüklenebilir görünsün */
+.cal-draggable { cursor: move; }
+/* Popup hizası için ekstra müdahale yok; Leaflet pan/zoom için transform kullanır. */
+
+/* Versiyon rozeti stili */
+.ver-badge { display:inline-block; background:#2e7d32; color:#fff; padding:6px 8px; border-radius:12px; font-size:11px; margin-right:8px; }

@@ -1,0 +1,55 @@
+# Apache güvenlik ayarları
+RewriteEngine On
+
+# Dizin listemeyi kapat
+Options -Indexes
+
+# Güvenlik başlıkları ve Cache Control
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # Cache'i devre dışı bırak - Development için
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires 0
+    Header unset ETag
+</IfModule>
+
+# ETags'i devre dışı bırak
+FileETag None
+
+# Expires ayarları
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 0 seconds"
+    ExpiresByType text/css "access plus 0 seconds"
+    ExpiresByType application/javascript "access plus 0 seconds"
+    ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# Hassas dosyalara erişimi engelle
+<FilesMatch "\.(sql|log|conf)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Test/dummy dosyalara erişimi engelle (soft-disable)
+<FilesMatch "^(test\.php|db_test\.php|setup\.php)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# uploads klasörüne PHP dosyası yüklenmesini engelle - Directory direktifi .htaccess'te kullanılamaz
+# Bu ayar Apache VirtualHost konfigürasyonunda yapılmalı
+
+# Hata raporlamasını kapat (production için)
+php_flag display_errors Off
+php_flag log_errors On
+
+# Dosya yükleme limitleri
+php_value upload_max_filesize 10M
+php_value post_max_size 50M
+php_value max_file_uploads 20
